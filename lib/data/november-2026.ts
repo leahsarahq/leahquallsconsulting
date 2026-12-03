@@ -293,56 +293,39 @@ export const NOVEMBER_TESTING: TestingContext = {
 // Values as supplied in the November goals brief.
 export const NOVEMBER_GOALS: GoalsCardData = {
   title: "November goals: how we did",
-  subtitle: "We hit the 18–34 goal. The ad set that did it is why cost per follow missed.",
-  bands: [
+  subtitle: "We hit the 18–34 goal, but reaching younger followers raised costs.",
+  tiles: [
     {
       label: "Cost per follow",
-      direction: "lower is better",
-      min: 2,
-      max: 3,
-      goalFrom: 2.3,
-      goalTo: 2.6,
-      actual: 2.73,
-      withoutOutliers: 2.33,
-      format: money,
+      goal: "Goal: $2.30–2.60",
+      value: "$2.73",
+      status: "Missed",
+      band: { min: 2, max: 3, goalFrom: 2.3, goalTo: 2.6, result: 2.73, format: money },
+      why: "Younger followers cost $4.34 each, and Thanksgiving week raised ad prices.",
     },
     {
       label: "Visit → follow rate",
-      direction: "higher is better",
-      min: 10,
-      max: 25,
-      goalFrom: 20,
-      goalTo: 25,
-      actual: 14.3,
-      withoutOutliers: 19.6,
-      format: (v) => `${Number.isInteger(v) ? v : v.toFixed(1)}%`,
+      goal: "Goal: 20%+",
+      value: "14.3%",
+      status: "Missed",
+      band: { min: 10, max: 25, goalFrom: 20, goalTo: 25, result: 14.3, format: pct },
+      why: "Younger visitors followed less, and a test ad drew 1,043 visits for 1 follow.",
+    },
+    {
+      label: "18–34 share of new followers",
+      goal: "Goal: 23%+",
+      value: "27.3%",
+      status: "Met",
+      band: { min: 15, max: 30, goalFrom: 23, goalTo: 30, result: 27.3, format: pct },
+      why: "Up from 21.4% in October, driven by the 18–34 ad set.",
     },
   ],
-  tile: {
-    label: "18–34 share of new followers",
-    goal: "Goal: 23%+",
-    value: "27.3%",
-    status: "Met",
-    note: "Up from 21.4% in October · follows from ads",
-  },
-  outliers: {
-    label: "The two outliers",
-    subtext: "Removed to get the 'Without outliers' numbers above",
-    items: [
-      {
-        name: "Pasta + 18–34 ad set",
-        detail: "Hit the 18–34 goal, but at $4.34 per follow; turned off Nov 28",
-        meta: "$1,323 spend · 345 follows · 78% aged 18–34",
-      },
-      {
-        name: "Freezer Thief (test ad)",
-        detail: "1,043 profile visits but only 1 follow",
-        meta: "$102 spend · Nov 28–30",
-      },
-    ],
-  },
-  note: "Also a factor, not removed: Thanksgiving week raised Recipes & Cooking ad costs (CPM ~$17 → ~$25).",
-  }
+  note: "The 18–34 ad set hit its goal but cost too much to keep, so we turned it off Nov 28.",
+}
+
+function pct(v: number) {
+  return `${Number.isInteger(v) ? v : v.toFixed(1)}%`
+}
 
 // ── Overview narrative ───────────────────────────────────────────────────────
 const early = between(engagementRows, 1, 21)
