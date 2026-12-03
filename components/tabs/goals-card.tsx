@@ -4,6 +4,7 @@ export interface GoalBand {
   goalFrom: number
   goalTo: number
   result: number
+  withoutOutliers?: { value: number; tone: "green" | "gray" }
   format: (v: number) => string
 }
 
@@ -30,23 +31,53 @@ function TargetBand({ band }: { band: GoalBand }) {
   const goalLeft = position(band, band.goalFrom)
   const goalWidth = position(band, band.goalTo) - goalLeft
   const resultLeft = position(band, band.result)
+  const alt = band.withoutOutliers
+  const altLeft = alt ? position(band, alt.value) : 0
 
   return (
     <div className="mt-2.5">
       <p className="sr-only">
-        {`Scale ${band.format(band.min)} to ${band.format(band.max)}. Goal range ${band.format(band.goalFrom)} to ${band.format(band.goalTo)}. Result ${band.format(band.result)}.`}
+        {`Scale ${band.format(band.min)} to ${band.format(band.max)}. Goal range ${band.format(band.goalFrom)} to ${band.format(band.goalTo)}. Actual ${band.format(band.result)}.${alt ? ` Without outliers ${band.format(alt.value)}.` : ""}`}
       </p>
-      <div aria-hidden="true" className="relative h-1.5 rounded-full bg-muted">
-        <span
-          className="absolute inset-y-0 rounded-full bg-green-600/25"
-          style={{ left: `${goalLeft}%`, width: `${goalWidth}%` }}
-        />
-        <span
-          className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-foreground"
-          style={{ left: `${resultLeft}%` }}
-        />
+      <div aria-hidden="true">
+        <div className="relative h-1.5 rounded-full bg-muted">
+          <span
+            className="absolute inset-y-0 rounded-full bg-green-600/25"
+            style={{ left: `${goalLeft}%`, width: `${goalWidth}%` }}
+          />
+          {alt && (
+            <span
+              className={`absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-card ${
+                alt.tone === "green" ? "border-green-600" : "border-muted-foreground"
+              }`}
+              style={{ left: `${altLeft}%` }}
+            />
+          )}
+          <span
+            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-foreground"
+            style={{ left: `${resultLeft}%` }}
+          />
+        </div>
+        {alt && (
+          <div className="relative mt-1.5 h-7">
+            <MarkerLabel left={resultLeft} value={band.format(band.result)} label="Actual" />
+            <MarkerLabel left={altLeft} value={band.format(alt.value)} label="Without outliers" />
+          </div>
+        )}
       </div>
     </div>
+  )
+}
+
+function MarkerLabel({ left, value, label }: { left: number; value: string; label: string }) {
+  return (
+    <span
+      className="absolute top-0 flex -translate-x-1/2 flex-col items-center whitespace-nowrap leading-tight"
+      style={{ left: `${left}%` }}
+    >
+      <span className="text-[11px] font-semibold text-foreground">{value}</span>
+      <span className="text-[10px] text-muted-foreground">{label}</span>
+    </span>
   )
 }
 

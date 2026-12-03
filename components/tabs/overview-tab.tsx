@@ -122,8 +122,6 @@ export function OverviewTab() {
         </div>
       )}
 
-      {selectedMonth === "nov-2026" && <GoalsCard data={NOVEMBER_GOALS} />}
-
       {/* Key Wins — hidden for months that carry a narrative analysis instead */}
       {!overviewAnalysis && (
       <div className="bg-card border border-border rounded-xl p-4">
@@ -531,6 +529,8 @@ export function OverviewTab() {
       )}
 
       {isOctober && <NovemberPlanCard />}
+
+      {selectedMonth === "nov-2026" && <GoalsCard data={NOVEMBER_GOALS} />}
     </div>
   )
 }
