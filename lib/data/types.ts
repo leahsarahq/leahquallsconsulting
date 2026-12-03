@@ -123,7 +123,10 @@ export interface TestArm {
 // a bold number or phrase, and an optional one-line gray note with a tooltip.
 export interface Brief {
   takeaway?: string
-  bullets?: { lead: string; text?: string }[]
+  // Render the takeaway as a bold line without the "Takeaway:" label.
+  takeawayBold?: boolean
+  // `gain` renders in green right after the lead, for a positive change.
+  bullets?: { lead: string; gain?: string; text?: string }[]
   note?: string
   tip?: string
 }

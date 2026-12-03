@@ -7,7 +7,6 @@ import { FootNote, InfoTip, RichText } from "@/components/brief"
 import { getDataForMonth } from "@/lib/data"
 import { getComparison } from "@/lib/data/comparisons"
 import { OCTOBER_SPEND_ADJUSTED, type SpendAdjusted } from "@/lib/data/october-2026"
-import { NOVEMBER_SPEND_ADJUSTED } from "@/lib/data/november-2026"
 import { useMonth } from "@/lib/month-context"
 import { NovemberPlanCard } from "@/components/tabs/november-plan-card"
 
@@ -99,8 +98,9 @@ export function OverviewTab() {
 
   const igMissing = !!kpiData.igInsightsMissing
   const isOctober = selectedMonth === "oct-2026"
-  const spendAdjusted =
-    selectedMonth === "oct-2026" ? OCTOBER_SPEND_ADJUSTED : selectedMonth === "nov-2026" ? NOVEMBER_SPEND_ADJUSTED : null
+  const spendAdjusted = isOctober ? OCTOBER_SPEND_ADJUSTED : null
+  // From October on, the Executive Summary leads straight into the weekly chart.
+  const showSnapshot = !isOctober && selectedMonth !== "nov-2026"
 
   const followsMultiple =
     baseline.followerGrowth && baseline.followerGrowth > 0
@@ -204,7 +204,7 @@ export function OverviewTab() {
 
       {spendAdjusted && <SpendAdjustedCard data={spendAdjusted} />}
 
-      {!spendAdjusted && (
+      {showSnapshot && (
       <>
       {/* Snapshot */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
