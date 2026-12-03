@@ -6,6 +6,7 @@ import { JULY_KPI_DATA } from "./july-2026"
 import { AUGUST_KPI_DATA } from "./august-2026"
 import { SEPTEMBER_KPI_DATA } from "./september-2026"
 import { OCTOBER_KPI_DATA } from "./october-2026"
+import { NOVEMBER_KPI_DATA } from "./november-2026"
 
 export const COMPARISON_OPTIONS: { key: ComparisonMode; label: string }[] = [
   { key: "last-month", label: "vs. last month" },
@@ -148,6 +149,17 @@ const MONTH_SERIES: MonthlyMetrics[] = [
     totalImpressions: OCTOBER_KPI_DATA.totalImpressions,
     paidFollows: OCTOBER_KPI_DATA.paidFollows,
     messagingContacts: OCTOBER_KPI_DATA.messagingContacts || null,
+  },
+  {
+    key: "nov-2026",
+    label: "November",
+    followerGrowth: NOVEMBER_KPI_DATA.followerGrowth,
+    blendedCPF: NOVEMBER_KPI_DATA.blendedCPF,
+    engagementCPF: NOVEMBER_KPI_DATA.engagementCPF,
+    engagementCTR: NOVEMBER_KPI_DATA.engagementCTR,
+    totalImpressions: NOVEMBER_KPI_DATA.totalImpressions,
+    paidFollows: NOVEMBER_KPI_DATA.paidFollows,
+    messagingContacts: NOVEMBER_KPI_DATA.messagingContacts || null,
   },
 ]
 

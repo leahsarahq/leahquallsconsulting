@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, ReactNode } from "react"
 
-export type MonthKey = "apr-2026" | "may-2026" | "jun-2026" | "jul-2026" | "aug-2026" | "sep-2026" | "oct-2026"
+export type MonthKey = "apr-2026" | "may-2026" | "jun-2026" | "jul-2026" | "aug-2026" | "sep-2026" | "oct-2026" | "nov-2026"
 
 export type ComparisonMode = "last-month" | "last-quarter" | "ytd"
 
@@ -26,6 +26,7 @@ export const MONTHS: MonthInfo[] = [
   { key: "aug-2026", label: "August 2026", dateRange: "Aug 1–31, 2026", daysInMonth: 31, prevMonthKey: "jul-2026" },
   { key: "sep-2026", label: "September 2026", dateRange: "Sep 1–30, 2026", daysInMonth: 30, prevMonthKey: "aug-2026" },
   { key: "oct-2026", label: "October 2026", dateRange: "Oct 1–31, 2026", daysInMonth: 31, inProgress: false, prevMonthKey: "sep-2026" },
+  { key: "nov-2026", label: "November 2026", dateRange: "Nov 1–30, 2026", daysInMonth: 30, inProgress: false, prevMonthKey: "oct-2026" },
 ]
 
 interface MonthContextType {

@@ -62,6 +62,11 @@ const BUILDS = [
     out: path.join(ROOT, "lib/data/meta/oct-2026.generated.json"),
     required: ["adsetDaily", "adDaily"],
   },
+  {
+    src: path.join(SRC_DIR, "nov-2026"),
+    out: path.join(ROOT, "lib/data/meta/nov-2026.generated.json"),
+    required: ["adsetDaily", "adDaily"],
+  },
 ]
 
 for (const build of BUILDS) buildExports(build)

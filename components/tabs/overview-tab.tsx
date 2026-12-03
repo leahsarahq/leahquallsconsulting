@@ -6,7 +6,8 @@ import { ChartSection } from "@/components/chart-section"
 import { FootNote, InfoTip, RichText } from "@/components/brief"
 import { getDataForMonth } from "@/lib/data"
 import { getComparison } from "@/lib/data/comparisons"
-import { OCTOBER_SPEND_ADJUSTED } from "@/lib/data/october-2026"
+import { OCTOBER_SPEND_ADJUSTED, type SpendAdjusted } from "@/lib/data/october-2026"
+import { NOVEMBER_SPEND_ADJUSTED } from "@/lib/data/november-2026"
 import { useMonth } from "@/lib/month-context"
 import { NovemberPlanCard } from "@/components/tabs/november-plan-card"
 
@@ -46,8 +47,8 @@ function DeltaBadge({ value, suffix = "%" }: { value: number | null; suffix?: st
   return <span className="text-xs text-muted-foreground">same</span>
 }
 
-function SpendAdjustedCard() {
-  const { title, summary, groups, footnote, footnoteTip } = OCTOBER_SPEND_ADJUSTED
+function SpendAdjustedCard({ data }: { data: SpendAdjusted }) {
+  const { title, summary, groups, footnote, footnoteTip } = data
   return (
     <section className="bg-card border border-border rounded-xl p-4" aria-labelledby="spend-adjusted-title">
       <h3 id="spend-adjusted-title" className="text-sm font-semibold text-foreground mb-1">{title}</h3>
@@ -60,9 +61,9 @@ function SpendAdjustedCard() {
               <div key={m.label}>
                 <p className="text-[11px] text-muted-foreground uppercase tracking-wide">{m.label}</p>
                 <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-lg font-semibold">{m.october}</span>
+                  <span className="text-lg font-semibold">{m.current}</span>
                   <span className={m.better ? "text-xs font-medium text-green-600" : "text-xs text-muted-foreground"}>
-                    vs. {m.september}
+                    vs. {m.prior}
                   </span>
                 </div>
                 <p className="text-[10px] text-muted-foreground mt-0.5">{m.note}</p>
@@ -98,6 +99,8 @@ export function OverviewTab() {
 
   const igMissing = !!kpiData.igInsightsMissing
   const isOctober = selectedMonth === "oct-2026"
+  const spendAdjusted =
+    selectedMonth === "oct-2026" ? OCTOBER_SPEND_ADJUSTED : selectedMonth === "nov-2026" ? NOVEMBER_SPEND_ADJUSTED : null
 
   const followsMultiple =
     baseline.followerGrowth && baseline.followerGrowth > 0
@@ -199,9 +202,9 @@ export function OverviewTab() {
       </div>
       )}
 
-      {isOctober && <SpendAdjustedCard />}
+      {spendAdjusted && <SpendAdjustedCard data={spendAdjusted} />}
 
-      {!isOctober && (
+      {!spendAdjusted && (
       <>
       {/* Snapshot */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
