@@ -1,6 +1,7 @@
 import raw from "./meta/nov-2026.generated.json"
 import { campaignForAdSet } from "./september-2026"
 import { OCTOBER_KPI_DATA } from "./october-2026"
+import type { GoalsCardData } from "@/components/tabs/goals-card"
 import type { AdData, Campaign, KPIData, OverviewAnalysis, TestArm, TestingContext, WeeklyFollows } from "./types"
 
 // November 2026 — FULL MONTH (Nov 1–30). Computed from the Meta Ads Manager
@@ -288,6 +289,60 @@ export const NOVEMBER_TESTING: TestingContext = {
   ].filter((n): n is NonNullable<typeof n> => !!n),
 }
 
+// ── November goals ───────────────────────────────────────────────────────────
+// Values as supplied in the November goals brief.
+export const NOVEMBER_GOALS: GoalsCardData = {
+  title: "November goals: how we did",
+  subtitle: "We hit the 18–34 goal, but reaching younger followers raised costs.",
+  tiles: [
+    {
+      label: "Cost per follow",
+      goal: "Goal: $2.30–2.60",
+      value: "$2.73",
+      status: "Missed",
+      band: {
+        min: 2,
+        max: 3,
+        goalFrom: 2.3,
+        goalTo: 2.6,
+        result: 2.73,
+        withoutOutliers: { value: 2.33, tone: "green" },
+        format: money,
+      },
+      why: "Without the 18–34 ad set and the Freezer Thief test, we'd have been at $2.33.",
+    },
+    {
+      label: "Visit → follow rate",
+      goal: "Goal: 20%+",
+      value: "14.3%",
+      status: "Missed",
+      band: {
+        min: 10,
+        max: 25,
+        goalFrom: 20,
+        goalTo: 25,
+        result: 14.3,
+        withoutOutliers: { value: 19.6, tone: "gray" },
+        format: pct,
+      },
+      why: "Without those two, we'd have been at 19.6%, just under goal.",
+    },
+    {
+      label: "18–34 share of new followers",
+      goal: "Goal: 23%+",
+      value: "27.3%",
+      status: "Met",
+      band: { min: 15, max: 30, goalFrom: 23, goalTo: 30, result: 27.3, format: pct },
+      why: "Up from 21.4% in October, driven by the 18–34 ad set.",
+    },
+  ],
+  note: "The 18–34 ad set hit its goal but cost too much to keep, so we turned it off Nov 28.",
+}
+
+function pct(v: number) {
+  return `${Number.isInteger(v) ? v : v.toFixed(1)}%`
+}
+
 // ── Overview narrative ───────────────────────────────────────────────────────
 const early = between(engagementRows, 1, 21)
 const late = between(engagementRows, 22, 30)
@@ -305,7 +360,7 @@ export const NOVEMBER_OVERVIEW_ANALYSIS: OverviewAnalysis = {
       { lead: `${int(igTotal)} total follows`, text: `, down from ${int(OCT.total)} in October` },
       {
         lead: `Non-ad follows fell to ${int(organicFollows)}`,
-        text: ` from ${int(OCT.notFromAds)}, after October's spike around the Oct 17 launch`,
+        text: ` from ${int(OCT.notFromAds)}, after October's spike around the Oct 17 giveaway`,
       },
       { lead: `"${topAd.name}"`, text: ` was again the top ad: ${int(topAd.follows)} follows` },
     ],
