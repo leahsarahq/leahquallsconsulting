@@ -56,6 +56,17 @@ import {
   OCTOBER_IG_DAILY_FOLLOWS,
   OCTOBER_CAMPAIGN_TOTALS,
 } from "./october-2026"
+import {
+  NOVEMBER_DAILY_DATA,
+  NOVEMBER_ADS_DATA,
+  NOVEMBER_KPI_DATA,
+  NOVEMBER_SPEND_BY_CAMPAIGN,
+  NOVEMBER_WEEKLY_FOLLOWS,
+  NOVEMBER_OVERVIEW_ANALYSIS,
+  NOVEMBER_TESTING,
+  NOVEMBER_IG_DAILY_FOLLOWS,
+  NOVEMBER_CAMPAIGN_TOTALS,
+} from "./november-2026"
 import type { IgDailyFollow, AudienceDemographics, OverviewAnalysis, TestingContext, AdData } from "./types"
 import type { DailyData } from "./progress"
 export { Q1_BASELINE, CAMPAIGNS } from "./types"
@@ -96,6 +107,15 @@ function getMonthExtras(month: MonthKey) {
       audienceInsights: null,
       octoberPlan: null as typeof OCTOBER_PLAN | null,
       campaignTotals: OCTOBER_CAMPAIGN_TOTALS as typeof SEPTEMBER_CAMPAIGN_TOTALS | null,
+    }
+  }
+  if (month === "nov-2026") {
+    return {
+      dataFootnote: "Full month of ad data and Instagram Insights follows (Nov 1–30). No age export for November." as string | null,
+      platformSplit: null as typeof SEPTEMBER_PLATFORM_SPLIT | null,
+      audienceInsights: null,
+      octoberPlan: null as typeof OCTOBER_PLAN | null,
+      campaignTotals: NOVEMBER_CAMPAIGN_TOTALS as typeof SEPTEMBER_CAMPAIGN_TOTALS | null,
     }
   }
   return {
@@ -242,6 +262,25 @@ function getBaseData(month: MonthKey) {
         demographics: null as AudienceDemographics | null,
         overviewAnalysis: OCTOBER_OVERVIEW_ANALYSIS as OverviewAnalysis | null,
       }
+    case "nov-2026":
+      return {
+        dailyData: NOVEMBER_DAILY_DATA as DailyData,
+        adsData: NOVEMBER_ADS_DATA,
+        kpiData: NOVEMBER_KPI_DATA,
+        spendByCampaign: NOVEMBER_SPEND_BY_CAMPAIGN,
+        weeklyFollows: NOVEMBER_WEEKLY_FOLLOWS,
+        previousMonth: {
+          kpiData: OCTOBER_KPI_DATA,
+          label: "October",
+          dailyData: OCTOBER_DAILY_DATA as DailyData,
+        },
+        priorMonthsDaily: [APRIL_DAILY_DATA, MAY_DAILY_DATA, JUNE_DAILY_DATA, JULY_DAILY_DATA, AUGUST_DAILY_DATA, SEPTEMBER_DAILY_DATA, OCTOBER_DAILY_DATA] as DailyData[],
+        audienceTest: null,
+        testing: NOVEMBER_TESTING as TestingContext | null,
+        igDailyFollows: NOVEMBER_IG_DAILY_FOLLOWS as IgDailyFollow[] | null,
+        demographics: null as AudienceDemographics | null,
+        overviewAnalysis: NOVEMBER_OVERVIEW_ANALYSIS as OverviewAnalysis | null,
+      }
     default:
       return {
         dailyData: APRIL_DAILY_DATA,
@@ -284,10 +323,11 @@ const CPF_HISTORY_MONTHS: { key: MonthKey; label: string; ads: AdData[] }[] = [
   { key: "aug-2026", label: "Aug", ads: AUGUST_ADS_DATA },
   { key: "sep-2026", label: "Sep", ads: SEPTEMBER_ADS_DATA },
   { key: "oct-2026", label: "Oct", ads: OCTOBER_ADS_DATA },
+  { key: "nov-2026", label: "Nov", ads: NOVEMBER_ADS_DATA },
 ]
 
-// October is the only in-progress month right now, so its CPF is month-to-date.
-const IN_PROGRESS_MONTH: MonthKey = "oct-2026"
+// No month is in progress right now; set this to a month key while it's partial.
+const IN_PROGRESS_MONTH: MonthKey | null = null
 
 export function getCpfHistory(month: MonthKey): { label: string; cpf: number | null; mtd: boolean }[] {
   const idx = CPF_HISTORY_MONTHS.findIndex((m) => m.key === month)

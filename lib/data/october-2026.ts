@@ -173,38 +173,40 @@ export const OCTOBER_KPI_DATA: KPIData = {
 // ── Spend-adjusted view vs September ─────────────────────────────────────────
 export type SpendAdjustedTile = {
   label: string
-  october: string
-  september: string
+  current: string
+  prior: string
   better: boolean
   note: string
 }
 
-export const OCTOBER_SPEND_ADJUSTED: {
+export type SpendAdjusted = {
   title: string
   summary: string
   groups: { label: string; tiles: SpendAdjustedTile[] }[]
   footnote: string
   footnoteTip: string
-} = {
+}
+
+export const OCTOBER_SPEND_ADJUSTED: SpendAdjusted = {
   title: "October vs. September, adjusted for spend",
   summary: "October's budget was an overcorrection after September's increase, so totals are smaller. Per dollar, follower growth improved.",
   groups: [
     {
       label: "Efficiency",
       tiles: [
-        { label: "Follows per $100", october: "39", september: "25", better: true, note: "all follows ÷ all ad spend; includes the Oct 17–19 IG giveaway" },
-        { label: "Engagement CPF", october: "$2.50", september: "$2.49", better: false, note: "flat on ad-attributed follows" },
-        { label: "Daily ad spend", october: "$164", september: "$291", better: false, note: "$5,085 total, Oct 1–31" },
-        { label: "Follows per day", october: "64", september: "73", better: false, note: "on 44% less daily spend" },
+        { label: "Follows per $100", current: "39", prior: "25", better: true, note: "all follows ÷ all ad spend; includes the Oct 17–19 IG giveaway" },
+        { label: "Engagement CPF", current: "$2.50", prior: "$2.49", better: false, note: "flat on ad-attributed follows" },
+        { label: "Daily ad spend", current: "$164", prior: "$291", better: false, note: "$5,085 total, Oct 1–31" },
+        { label: "Follows per day", current: "64", prior: "73", better: false, note: "on 44% less daily spend" },
       ],
     },
     {
       label: "Where follows came from",
       tiles: [
-        { label: "Total follows", october: "1,980", september: "2,200", better: false, note: "Instagram Insights, all sources" },
-        { label: "From ads", october: "1,390", september: "1,824", better: false, note: "attributed in Ads Manager" },
-        { label: "Not from ads", october: "590", september: "376", better: false, note: "organic + giveaway, no direct ad click" },
-        { label: "Non-ad share", october: "30%", september: "17%", better: true, note: "lifted by the Oct 17–19 IG giveaway" },
+        { label: "Total follows", current: "1,980", prior: "2,200", better: false, note: "Instagram Insights, all sources" },
+        { label: "From ads", current: "1,390", prior: "1,824", better: false, note: "attributed in Ads Manager" },
+        { label: "Not from ads", current: "590", prior: "376", better: false, note: "organic + giveaway, no direct ad click" },
+        { label: "Non-ad share", current: "30%", prior: "17%", better: true, note: "lifted by the Oct 17–19 IG giveaway" },
       ],
     },
   ],
