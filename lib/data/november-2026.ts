@@ -336,7 +336,7 @@ export const NOVEMBER_GOALS: GoalsCardData = {
       why: "Up from 21.4% in October, driven by the 18–34 ad set.",
     },
   ],
-  note: "The 18–34 ad set hit its goal but cost too much to keep, so we turned it off Nov 28.",
+  note: "The 18–34 ad set hit its goal but cost too much to keep, so we turned it off",
 }
 
 function pct(v: number) {
