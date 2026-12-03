@@ -204,8 +204,6 @@ export function OverviewTab() {
       </div>
       )}
 
-      {selectedMonth === "nov-2026" && <GoalsCard data={NOVEMBER_GOALS} />}
-
       {spendAdjusted && <SpendAdjustedCard data={spendAdjusted} />}
 
       {showSnapshot && (
@@ -531,6 +529,7 @@ export function OverviewTab() {
       )}
 
       {isOctober && <NovemberPlanCard />}
+      {selectedMonth === "nov-2026" && <GoalsCard data={NOVEMBER_GOALS} />}
     </div>
   )
 }

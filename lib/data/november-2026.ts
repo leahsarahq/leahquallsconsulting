@@ -343,7 +343,7 @@ export const NOVEMBER_OVERVIEW_ANALYSIS: OverviewAnalysis = {
       { lead: `${int(igTotal)} total follows`, text: `, down from ${int(OCT.total)} in October` },
       {
         lead: `Non-ad follows fell to ${int(organicFollows)}`,
-        text: ` from ${int(OCT.notFromAds)}, after October's spike around the Oct 17 launch`,
+        text: ` from ${int(OCT.notFromAds)}, after October's spike around the Oct 17 giveaway`,
       },
       { lead: `"${topAd.name}"`, text: ` was again the top ad: ${int(topAd.follows)} follows` },
     ],
