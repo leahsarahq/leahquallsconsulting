@@ -1,6 +1,6 @@
 import raw from "./meta/nov-2026.generated.json"
 import { campaignForAdSet } from "./september-2026"
-import { OCTOBER_KPI_DATA, type SpendAdjusted } from "./october-2026"
+import { OCTOBER_KPI_DATA } from "./october-2026"
 import type { AdData, Campaign, KPIData, OverviewAnalysis, TestArm, TestingContext, WeeklyFollows } from "./types"
 
 // November 2026 — FULL MONTH (Nov 1–30). Computed from the Meta Ads Manager
@@ -51,7 +51,6 @@ const fmtDate = (iso: string) =>
 const cpf = (t: Totals) => (t.follows > 0 ? t.spend / t.follows : 0)
 const vtf = (t: Totals) => (t.visits > 0 ? t.follows / t.visits : 0)
 
-const DAYS = 30
 
 // ── Campaign mapping ─────────────────────────────────────────────────────────
 // The ads export has no ad set column; the Target traffic ad is the only non-follower ad.
@@ -160,45 +159,11 @@ export const NOVEMBER_SPEND_BY_CAMPAIGN = [
   { name: "Retailer Support", value: Math.round(retailer.spend), color: "#E8853A" },
 ]
 
-// ── Spend-adjusted view vs October ───────────────────────────────────────────
+// ── October comparison values ────────────────────────────────────────────────
 const OCT = {
-  per100: 39,
-  cpf: 2.5,
-  daily: 164,
-  perDay: 64,
-  total: 1980,
-  fromAds: 1390,
-  notFromAds: 590,
-  nonAdShare: 0.3,
-}
-const per100 = (igTotal / all.spend) * 100
-const perDay = igTotal / DAYS
-
-export const NOVEMBER_SPEND_ADJUSTED: SpendAdjusted = {
-  title: "November vs. October, adjusted for spend",
-  summary: "Ads brought in more follows than October on less total spend. Total follows fell because October had the giveaway.",
-  groups: [
-    {
-      label: "Efficiency",
-      tiles: [
-        { label: "Follows per $100", current: int(per100), prior: int(OCT.per100), better: per100 > OCT.per100, note: "all follows ÷ all ad spend; no giveaway in November" },
-        { label: "Engagement CPF", current: money(engagementCPF), prior: money(OCT.cpf), better: engagementCPF < OCT.cpf, note: "ad-attributed follows only" },
-        { label: "Daily ad spend", current: money0(all.spend / DAYS), prior: money0(OCT.daily), better: false, note: `${money0(all.spend)} total, Nov 1–30` },
-        { label: "Follows per day", current: int(perDay), prior: int(OCT.perDay), better: perDay > OCT.perDay, note: "Instagram Insights, all sources" },
-      ],
-    },
-    {
-      label: "Where follows came from",
-      tiles: [
-        { label: "Total follows", current: int(igTotal), prior: int(OCT.total), better: igTotal > OCT.total, note: "Instagram Insights, all sources" },
-        { label: "From ads", current: int(all.follows), prior: int(OCT.fromAds), better: all.follows > OCT.fromAds, note: "attributed in Ads Manager" },
-        { label: "Not from ads", current: int(organicFollows), prior: int(OCT.notFromAds), better: false, note: "October included the Oct 17–19 giveaway" },
-        { label: "Non-ad share", current: `${Math.round((organicFollows / igTotal) * 100)}%`, prior: `${Math.round(OCT.nonAdShare * 100)}%`, better: false, note: "no giveaway or promo in November" },
-      ],
-    },
-  ],
-  footnote: `Impressions: ${Math.round(all.impressions / 1000)}K vs. 346K. More of the budget went to follower growth.`,
-  footnoteTip: `Retailer Support ran Nov 1–10 only (${money0(retailer.spend)}). Engagement CTR was ${pct1(engagement.clicks / engagement.impressions)} vs. 4.9%.`,
+  total: OCTOBER_KPI_DATA.followerGrowth,
+  fromAds: OCTOBER_KPI_DATA.paidFollows,
+  notFromAds: OCTOBER_KPI_DATA.followerGrowth - OCTOBER_KPI_DATA.paidFollows,
 }
 
 // ── Weekly ───────────────────────────────────────────────────────────────────
@@ -326,20 +291,24 @@ export const NOVEMBER_TESTING: TestingContext = {
 // ── Overview narrative ───────────────────────────────────────────────────────
 const early = between(engagementRows, 1, 21)
 const late = between(engagementRows, 22, 30)
-const bestWeek = engagementWeeks.slice(0, 4).reduce((b, w) => (cpf(w.t) < cpf(b.t) ? w : b))
 
 export const NOVEMBER_OVERVIEW_ANALYSIS: OverviewAnalysis = {
   executiveSummary: {
-    takeaway: `More follows from ads than October, at a higher cost: ${money(engagementCPF)} vs. $2.50.`,
+    takeaway: "Ads drove more follows than October; the total dipped because October's organic spike didn't repeat.",
+    takeawayBold: true,
     bullets: [
-      { lead: `${int(all.follows)} follows from ads`, text: ` (+${Math.round((all.follows / OCT.fromAds - 1) * 100)}% vs. October); ${int(igTotal)} total including organic` },
-      { lead: `Recipes & Cooking: ${money(cpf(recipes))} per follow`, text: `, ${pct1(vtf(recipes))} visit-to-follow; hit both targets` },
-      { lead: `Strict 18–34: ${money(cpf(young))} per follow`, text: `, ${pct1(vtf(young))} visit-to-follow; paused after Nov ${lastDay(YOUNG_AD_SET)}` },
-      freezer
-        ? { lead: `"Freezer Thief" (Nov 28–30):`, text: ` ${int(freezer.visits)} profile visits, ${int(freezer.follows)} follow` }
-        : { lead: "", text: "" },
-    ].filter((b) => b.lead),
-    note: `~${int(organicFollows)} follows came without a direct ad click (October had the giveaway); best week was ${bestWeek.label} (${money(cpf(bestWeek.t))}).`,
+      {
+        lead: `${int(all.follows)} follows from ads`,
+        gain: `, up ${Math.round((all.follows / OCT.fromAds - 1) * 100)}% from October`,
+        text: `, at ${money(engagementCPF)} each`,
+      },
+      { lead: `${int(igTotal)} total follows`, text: `, down from ${int(OCT.total)} in October` },
+      {
+        lead: `Non-ad follows fell to ${int(organicFollows)}`,
+        text: ` from ${int(OCT.notFromAds)}, after October's spike around the Oct 17 launch`,
+      },
+      { lead: `"${topAd.name}"`, text: ` was again the top ad: ${int(topAd.follows)} follows` },
+    ],
   },
   campaignObjectives: [
     {

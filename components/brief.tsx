@@ -35,11 +35,14 @@ export function FootNote({ text, tip, className = "" }: { text: string; tip?: st
 export function BriefView({ brief, className = "" }: { brief: Brief; className?: string }) {
   return (
     <div className={className}>
-      {brief.takeaway && (
-        <p className="text-sm text-foreground text-pretty">
-          <span className="font-semibold">Takeaway:</span> {brief.takeaway}
-        </p>
-      )}
+      {brief.takeaway &&
+        (brief.takeawayBold ? (
+          <p className="text-sm font-semibold text-foreground text-pretty">{brief.takeaway}</p>
+        ) : (
+          <p className="text-sm text-foreground text-pretty">
+            <span className="font-semibold">Takeaway:</span> {brief.takeaway}
+          </p>
+        ))}
       {brief.bullets && brief.bullets.length > 0 && (
         <ul className={`space-y-2 ${brief.takeaway ? "mt-2.5" : ""}`}>
           {brief.bullets.map((b) => (
@@ -47,6 +50,7 @@ export function BriefView({ brief, className = "" }: { brief: Brief; className?:
               <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
               <span className="text-pretty">
                 <span className="font-semibold text-foreground">{b.lead}</span>
+                {b.gain && <span className="font-medium text-green-600">{b.gain}</span>}
                 {b.text}
               </span>
             </li>
