@@ -18,6 +18,12 @@ export interface GoalsCardData {
   subtitle: string
   bands: TargetBand[]
   tile: { label: string; goal: string; value: string; note: string }
+  outliers?: {
+    label: string
+    subtext: string
+    items: { name: string; detail: string; meta: string }[]
+  }
+  note?: string
   whyWeMissed?: Brief
   footnote?: string
 }
@@ -96,7 +102,7 @@ function TargetBandBar({ band }: { band: TargetBand }) {
 }
 
 export function GoalsCard({ data }: { data: GoalsCardData }) {
-  const { title, subtitle, bands, tile, whyWeMissed, footnote } = data
+  const { title, subtitle, bands, tile, outliers, note, whyWeMissed, footnote } = data
   const hasWhy = !!whyWeMissed && (!!whyWeMissed.takeaway || (whyWeMissed.bullets?.length ?? 0) > 0)
 
   return (
@@ -113,12 +119,32 @@ export function GoalsCard({ data }: { data: GoalsCardData }) {
         ))}
       </div>
 
-      <div className="mt-2 w-full rounded-lg border border-border/60 p-3 sm:w-64">
-        <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{tile.label}</p>
-        <p className="mt-0.5 text-[10px] text-muted-foreground">{tile.goal}</p>
-        <p className="mt-1 text-lg font-semibold text-muted-foreground">{tile.value}</p>
-        <p className="text-[10px] text-muted-foreground">{tile.note}</p>
+      <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="rounded-lg border border-border/60 p-3">
+          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{tile.label}</p>
+          <p className="mt-0.5 text-[10px] text-muted-foreground">{tile.goal}</p>
+          <p className="mt-1 text-lg font-semibold text-muted-foreground">{tile.value}</p>
+          <p className="text-[10px] text-muted-foreground">{tile.note}</p>
+        </div>
+
+        {outliers && (
+          <div className="rounded-lg border border-border/60 p-3">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{outliers.label}</p>
+            <p className="mt-0.5 text-[10px] text-muted-foreground text-pretty">{outliers.subtext}</p>
+            <ul className="mt-2 flex flex-col gap-2">
+              {outliers.items.map((item) => (
+                <li key={item.name}>
+                  <p className="text-xs font-semibold text-foreground">{item.name}</p>
+                  <p className="text-xs leading-relaxed text-muted-foreground text-pretty">{item.detail}</p>
+                  <p className="text-[10px] text-muted-foreground">{item.meta}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
+
+      {note && <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground text-pretty">{note}</p>}
 
       {hasWhy && (
         <div className="mt-4 pt-3 border-t border-border/60">

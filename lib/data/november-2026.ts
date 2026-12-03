@@ -322,9 +322,26 @@ export const NOVEMBER_GOALS: GoalsCardData = {
     label: "18–34 share of new followers",
     goal: "Goal: 23%+",
     value: "Not measured",
-    note: "No November age export yet",
+  note: "No November age export yet",
   },
-}
+  outliers: {
+    label: "The two outliers",
+    subtext: "Removed to get the 'Without outliers' numbers above",
+    items: [
+      {
+        name: "Pasta + 18–34 ad set",
+        detail: "$3.84 per follow; strict age limit cost more than the ~$3.02 planned",
+        meta: "$1,323 spend · 345 follows",
+      },
+      {
+        name: "Freezer Thief (test ad)",
+        detail: "1,043 profile visits but only 1 follow",
+        meta: "$102 spend · Nov 28–30",
+      },
+    ],
+  },
+  note: "Also a factor, not removed: Thanksgiving week raised Recipes & Cooking ad costs (CPM ~$17 → ~$25).",
+  }
 
 // ── Overview narrative ───────────────────────────────────────────────────────
 const early = between(engagementRows, 1, 21)
