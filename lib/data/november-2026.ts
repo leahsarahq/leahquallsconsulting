@@ -293,7 +293,7 @@ export const NOVEMBER_TESTING: TestingContext = {
 // Values as supplied in the November goals brief.
 export const NOVEMBER_GOALS: GoalsCardData = {
   title: "November goals: how we did",
-  subtitle: "We missed the targets we can measure, but two outliers explain most of the gap.",
+  subtitle: "We hit the 18–34 goal. The ad set that did it is why cost per follow missed.",
   bands: [
     {
       label: "Cost per follow",
@@ -321,8 +321,9 @@ export const NOVEMBER_GOALS: GoalsCardData = {
   tile: {
     label: "18–34 share of new followers",
     goal: "Goal: 23%+",
-    value: "Not measured",
-  note: "No November age export yet",
+    value: "27.3%",
+    status: "Met",
+    note: "Up from 21.4% in October · follows from ads",
   },
   outliers: {
     label: "The two outliers",
@@ -330,8 +331,8 @@ export const NOVEMBER_GOALS: GoalsCardData = {
     items: [
       {
         name: "Pasta + 18–34 ad set",
-        detail: "$3.84 per follow; strict age limit cost more than the ~$3.02 planned",
-        meta: "$1,323 spend · 345 follows",
+        detail: "Hit the 18–34 goal, but at $4.34 per follow; turned off Nov 28",
+        meta: "$1,323 spend · 345 follows · 78% aged 18–34",
       },
       {
         name: "Freezer Thief (test ad)",

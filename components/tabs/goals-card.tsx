@@ -17,7 +17,7 @@ export interface GoalsCardData {
   title: string
   subtitle: string
   bands: TargetBand[]
-  tile: { label: string; goal: string; value: string; note: string }
+  tile: { label: string; goal: string; value: string; status?: string; note: string }
   outliers?: {
     label: string
     subtext: string
@@ -123,7 +123,12 @@ export function GoalsCard({ data }: { data: GoalsCardData }) {
         <div className="rounded-lg border border-border/60 p-3">
           <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{tile.label}</p>
           <p className="mt-0.5 text-[10px] text-muted-foreground">{tile.goal}</p>
-          <p className="mt-1 text-lg font-semibold text-muted-foreground">{tile.value}</p>
+          <p className="mt-1 flex items-baseline gap-1.5">
+            <span className={`text-lg font-semibold ${tile.status ? "text-foreground" : "text-muted-foreground"}`}>
+              {tile.value}
+            </span>
+            {tile.status && <span className="text-[10px] font-medium text-green-700">{tile.status}</span>}
+          </p>
           <p className="text-[10px] text-muted-foreground">{tile.note}</p>
         </div>
 
