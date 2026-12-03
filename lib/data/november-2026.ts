@@ -1,6 +1,7 @@
 import raw from "./meta/nov-2026.generated.json"
 import { campaignForAdSet } from "./september-2026"
 import { OCTOBER_KPI_DATA } from "./october-2026"
+import type { GoalsCardData } from "@/components/tabs/goals-card"
 import type { AdData, Campaign, KPIData, OverviewAnalysis, TestArm, TestingContext, WeeklyFollows } from "./types"
 
 // November 2026 — FULL MONTH (Nov 1–30). Computed from the Meta Ads Manager
@@ -286,6 +287,43 @@ export const NOVEMBER_TESTING: TestingContext = {
       },
     },
   ].filter((n): n is NonNullable<typeof n> => !!n),
+}
+
+// ── November goals ───────────────────────────────────────────────────────────
+// Values as supplied in the November goals brief.
+export const NOVEMBER_GOALS: GoalsCardData = {
+  title: "November goals: how we did",
+  subtitle: "We missed the targets we can measure, but two outliers explain most of the gap.",
+  bands: [
+    {
+      label: "Cost per follow",
+      direction: "lower is better",
+      min: 2,
+      max: 3,
+      goalFrom: 2.3,
+      goalTo: 2.6,
+      actual: 2.73,
+      withoutOutliers: 2.33,
+      format: money,
+    },
+    {
+      label: "Visit → follow rate",
+      direction: "higher is better",
+      min: 10,
+      max: 25,
+      goalFrom: 20,
+      goalTo: 25,
+      actual: 14.3,
+      withoutOutliers: 19.6,
+      format: (v) => `${Number.isInteger(v) ? v : v.toFixed(1)}%`,
+    },
+  ],
+  tile: {
+    label: "18–34 share of new followers",
+    goal: "Goal: 23%+",
+    value: "Not measured",
+    note: "No November age export yet",
+  },
 }
 
 // ── Overview narrative ───────────────────────────────────────────────────────

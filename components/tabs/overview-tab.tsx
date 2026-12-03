@@ -9,6 +9,8 @@ import { getComparison } from "@/lib/data/comparisons"
 import { OCTOBER_SPEND_ADJUSTED, type SpendAdjusted } from "@/lib/data/october-2026"
 import { useMonth } from "@/lib/month-context"
 import { NovemberPlanCard } from "@/components/tabs/november-plan-card"
+import { GoalsCard } from "@/components/tabs/goals-card"
+import { NOVEMBER_GOALS } from "@/lib/data/november-2026"
 
 function Legend({ items }: { items: { color: string; label: string }[] }) {
   return (
@@ -201,6 +203,8 @@ export function OverviewTab() {
         </div>
       </div>
       )}
+
+      {selectedMonth === "nov-2026" && <GoalsCard data={NOVEMBER_GOALS} />}
 
       {spendAdjusted && <SpendAdjustedCard data={spendAdjusted} />}
 
